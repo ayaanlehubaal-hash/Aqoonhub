@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-emerald-deep: #006A47;
+  --color-emerald-brand: #0B8F62;
+  --color-emerald-soft: #E7F2E8;
+  --color-canvas: #F5FBF4;
+  --color-ink: #171D19;
+  --color-ink-muted: #4E5D53;
+  --color-line: #DCE6DC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5FBF4;
+    color: #171D19;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark {
+    background-color: #0A130F;
+    color: #ECF4EF;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.022em;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #006A47;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #6EE0B0;
+  }
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: #006A47;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px -8px rgba(0, 106, 71, 0.45);
+  transition: top 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Subtle Somali geometric lattice motif (diamond weave inspired by Alif/Saddex-qayb) */
+.somali-motif {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23006A47' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z'/%3E%3Cpath d='M28 14L42 28L28 42L14 28Z'/%3E%3Ccircle cx='28' cy='28' r='2' fill='%23006A47' fill-opacity='0.08' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+.dark .somali-motif {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%236EE0B0' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z'/%3E%3Cpath d='M28 14L42 28L28 42L14 28Z'/%3E%3Ccircle cx='28' cy='28' r='2' fill='%236EE0B0' fill-opacity='0.09' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.somali-motif-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239CE0C2' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z'/%3E%3Cpath d='M28 14L42 28L28 42L14 28Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* Soft editorial accent underline */
+.accent-underline {
+  position: relative;
+  display: inline-block;
+}
+.accent-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 0.22em;
+  background: linear-gradient(90deg, rgba(11, 143, 98, 0.28), rgba(11, 143, 98, 0.12));
+  border-radius: 999px;
+  z-index: -1;
+}
+.dark .accent-underline::after {
+  background: linear-gradient(90deg, rgba(110, 224, 176, 0.3), rgba(110, 224, 176, 0.1));
+}
+
+/* Editorial Keyframes */
+@keyframes aq-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aq-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aq-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aq-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aq-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes aq-bookmark-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+@keyframes aq-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes aq-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-hero-enter {
+  animation: aq-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-delay-1 {
+  animation: aq-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-hero-delay-2 {
+  animation: aq-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.animate-hero-delay-3 {
+  animation: aq-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.animate-page-in {
+  animation: aq-page-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-in {
+  animation: aq-modal-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: aq-toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: aq-float 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: aq-float 6.5s ease-in-out 1.4s infinite;
+}
+
+.animate-bookmark-pop {
+  animation: aq-bookmark-pop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: aq-marquee 32s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Smooth CSS accordion grid expansion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  opacity: 0;
+}
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Premium shimmer skeleton */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #E7F2E8 25%, #F2F9F3 50%, #E7F2E8 75%);
+  background-size: 200% 100%;
+  animation: aq-shimmer 1.6s ease-in-out infinite;
+}
+.dark .skeleton-shimmer {
+  background: linear-gradient(90deg, #172A22 25%, #20382D 50%, #172A22 75%);
+  background-size: 200% 100%;
+  animation: aq-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly on horizontal swipe rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle scrollbars for video lesson sidebar and tables */
+.aqoon-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.aqoon-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.aqoon-scroll::-webkit-scrollbar-thumb {
+  background: #C9D8CA;
+  border-radius: 3px;
+}
+.dark .aqoon-scroll::-webkit-scrollbar-thumb {
+  background: #2C463B;
+}
+.aqoon-scroll::-webkit-scrollbar-thumb:hover {
+  background: #006A47;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+/* Print layout for AqoonHub certificates */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-certificate,
+  #printable-certificate * {
+    visibility: visible;
+  }
+  #printable-certificate {
+    position: fixed;
+    inset: 0;
+    margin: 0 auto;
+    padding: 32px;
+    background: #FFFFFF !important;
+    color: #171D19 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 100%;
+    max-width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

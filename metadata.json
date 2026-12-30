@@ -1,0 +1,6 @@
+{
+  "name": "AqoonHub",
+  "description": "Madal Soomaaliyeed oo lagu barto xirfadaha casriga ah, teknoolojiyadda, ganacsiga, naqshadeynta, iyo luqadaha.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

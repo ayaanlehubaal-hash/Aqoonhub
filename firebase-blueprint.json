@@ -1,0 +1,409 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "Public educational course catalog item with structured levels, sections, and video lessons.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "shortDescription": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["Teknoloojiyad", "Ganacsi", "Naqshadeyn", "Xog & AI", "Suuqgeyn", "Luqado"] },
+        "level": { "type": "string", "enum": ["Bilow", "Dhexe", "Sare"] },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "duration": { "type": "string", "maxLength": 60 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "studentsCount": { "type": "number" },
+        "instructorName": { "type": "string", "maxLength": 120 },
+        "instructorRole": { "type": "string", "maxLength": 160 },
+        "instructorBio": { "type": "string", "maxLength": 1200 },
+        "thumbnail": { "type": "string", "maxLength": 1000 },
+        "visualKey": { "type": "string", "maxLength": 64 },
+        "featured": { "type": "boolean" },
+        "primaryLanguage": { "type": "string", "maxLength": 12 },
+        "languages": { "type": "array" },
+        "whatYouWillLearn": { "type": "array" },
+        "levels": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "level", "price", "description", "instructorName", "levels", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and private profile data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "preferredLanguage": { "type": "string", "maxLength": 12 },
+        "emailPreferences": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server/console-managed marker document granting administrator privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid"]
+    },
+    "Enrolment": {
+      "title": "Enrolment",
+      "description": "Student enrolment record linking a user to a course with lesson progress and certificate state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "completedLessonIds": { "type": "array" },
+        "progressPercent": { "type": "number" },
+        "saved": { "type": "boolean" },
+        "isEnrolled": { "type": "boolean" },
+        "certificateIssued": { "type": "boolean" },
+        "certificateId": { "type": "string", "maxLength": 128 },
+        "certificateCode": { "type": "string", "maxLength": 64 },
+        "certificateIssuedAt": { "type": "string", "maxLength": 64 },
+        "lastLessonId": { "type": "string", "maxLength": 128 },
+        "lastPositionSeconds": { "type": "object" },
+        "watchSeconds": { "type": "number" },
+        "quizScores": { "type": "object" },
+        "activityDates": { "type": "array" },
+        "enrolledAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "courseId", "courseTitle", "completedLessonIds", "progressPercent", "saved", "certificateIssued", "enrolledAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact inquiry submitted by visitors or students, visible only to admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["cusub", "akhrisay", "jawaabay"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public course review containing non-PII author display name, rating, and feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "authorRole": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "likes": { "type": "array" },
+        "replies": { "type": "array" },
+        "hidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "userId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Issued completion certificate generated when a student completes 100% of a course.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "instructorName": { "type": "string", "maxLength": 120 },
+        "verifyCode": { "type": "string", "maxLength": 64 },
+        "issuedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "studentName", "courseId", "courseTitle", "verifyCode", "issuedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Per-user or broadcast notification for new courses, quizzes, certificates, enrolments, and admin announcements.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["course", "quiz", "certificate", "admin", "enrolment"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "message", "createdAt"]
+    },
+    "Language": {
+      "title": "Language",
+      "description": "Admin-managed platform language definition with optional UI translation pack.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 12, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameSo": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "nativeName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "flag": { "type": "string", "maxLength": 16 },
+        "dir": { "type": "string", "enum": ["ltr", "rtl"] },
+        "active": { "type": "boolean" },
+        "isDefault": { "type": "boolean" },
+        "translations": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "nameSo", "nativeName", "dir", "active", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Simulated/demo checkout order record (no real payments).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["evc_plus", "zaad", "sahal", "edahab", "card_demo"] },
+        "phoneNumber": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["completed_demo", "failed_demo", "pending_demo"] },
+        "receiptCode": { "type": "string", "maxLength": 64 },
+        "isDemo": { "type": "boolean" },
+        "failureReason": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userName", "items", "subtotal", "discountAmount", "total", "paymentMethod", "status", "receiptCode", "isDemo", "createdAt"]
+    },
+    "Instructor": {
+      "title": "Instructor",
+      "description": "Public instructor profile displayed on Macallimiinta and course detail pages.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "expertise": { "type": "array" },
+        "languages": { "type": "array" },
+        "rating": { "type": "number" },
+        "studentsCount": { "type": "number" },
+        "socials": { "type": "object" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "role", "bio", "createdAt", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Published news and educational blog article.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "slug": { "type": "string", "maxLength": 160 },
+        "excerpt": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 15000 },
+        "category": { "type": "string", "enum": ["Shaqooyin", "Teknoloojiyad", "Talooyin Waxbarasho", "Wararka AqoonHub"] },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "maxLength": 120 },
+        "coverImage": { "type": "string", "maxLength": 1000 },
+        "readTimeMinutes": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "content", "category", "authorName", "published", "createdAt", "updatedAt"]
+    },
+    "Bundle": {
+      "title": "Bundle",
+      "description": "Discounted bundle combining multiple courses.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "courseIds": { "type": "array" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "badge": { "type": "string", "maxLength": 60 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "courseIds", "price", "originalPrice", "active", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount code managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "type": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "usageLimit": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "type", "value", "active", "createdAt", "updatedAt"]
+    },
+    "LiveSession": {
+      "title": "LiveSession",
+      "description": "Scheduled live class placeholder with student RSVPs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "instructorName": { "type": "string", "maxLength": 120 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "dateTimeIso": { "type": "string", "maxLength": 64 },
+        "durationMinutes": { "type": "number" },
+        "meetingLinkPlaceholder": { "type": "string", "maxLength": 400 },
+        "capacity": { "type": "number" },
+        "rsvpUserIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "instructorName", "dateTimeIso", "durationMinutes", "rsvpUserIds", "createdAt", "updatedAt"]
+    },
+    "EmailQueueItem": {
+      "title": "EmailQueueItem",
+      "description": "Placeholder outgoing email notification queue (no real email sent).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toEmail": { "type": "string", "maxLength": 200 },
+        "toName": { "type": "string", "maxLength": 120 },
+        "template": { "type": "string", "enum": ["enrolment", "certificate", "new_course", "live_class", "password_reset"] },
+        "subject": { "type": "string", "maxLength": 240 },
+        "previewBody": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["queued_placeholder", "sent_demo"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "toEmail", "template", "subject", "status", "createdAt"]
+    },
+    "AnalyticsSnapshot": {
+      "title": "AnalyticsSnapshot",
+      "description": "Admin-only platform analytics aggregate snapshot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "maxLength": 120 },
+        "dateRange": { "type": "string", "enum": ["7d", "30d", "90d", "all"] },
+        "totalEnrolments": { "type": "number" },
+        "demoRevenueUsd": { "type": "number" },
+        "activeStudents": { "type": "number" },
+        "quizPassRate": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "dateRange", "totalEnrolments", "demoRevenueUsd", "activeStudents", "quizPassRate", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/languages/{langId}": {
+      "schema": { "$ref": "#/entities/Language" },
+      "description": "Publicly readable platform languages managed exclusively by admins."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Public catalog of AqoonHub courses with structured levels, sections, and video lessons."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles accessible only to the owning user or an admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role marker documents managed outside the client."
+    },
+    "/enrolments/{enrolmentId}": {
+      "schema": { "$ref": "#/entities/Enrolment" },
+      "description": "Student enrolments and lesson progress records."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form messages writable by visitors and readable only by admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Course reviews readable publicly with likes, replies, and admin moderation."
+    },
+    "/certificates/{certificateId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Course completion certificates accessible to owner and admins."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User and broadcast notifications managed by admins and owners."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Demo checkout orders readable by owning student or admins."
+    },
+    "/instructors/{instructorId}": {
+      "schema": { "$ref": "#/entities/Instructor" },
+      "description": "Public instructor directory managed exclusively by admins."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Public blog and news articles managed exclusively by admins."
+    },
+    "/bundles/{bundleId}": {
+      "schema": { "$ref": "#/entities/Bundle" },
+      "description": "Public course bundles managed exclusively by admins."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional discount coupons readable by users and managed by admins."
+    },
+    "/liveSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/LiveSession" },
+      "description": "Upcoming live classes with student RSVP list."
+    },
+    "/emailQueue/{emailId}": {
+      "schema": { "$ref": "#/entities/EmailQueueItem" },
+      "description": "Placeholder outgoing email queue readable only by admins."
+    },
+    "/analytics/{snapshotId}": {
+      "schema": { "$ref": "#/entities/AnalyticsSnapshot" },
+      "description": "Admin-only analytics aggregates."
+    }
+  }
+}
