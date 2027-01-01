@@ -48,7 +48,7 @@ import {
   type User as FirebaseUser,
 } from 'firebase/auth';
 import {
-  getFirestore,
+  initializeFirestore,
   doc,
   getDoc,
   getDocFromServer,
@@ -100,7 +100,11 @@ export const isFirebaseConfigured = Boolean(
 // Initialize Firebase App, Auth, Firestore (explicit databaseId REQUIRED), and Storage
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = initializeFirestore(
+  app,
+  { experimentalForceLongPolling: true },
+  firebaseConfig.firestoreDatabaseId
+);
 export const storage = getStorage(app);
 
 export const googleProvider = new GoogleAuthProvider();
@@ -165,11 +169,29 @@ export function handleFirestoreError(
 // Startup connectivity check (runs once on boot)
 export async function testConnection(): Promise<boolean> {
   if (!isFirebaseConfigured) return false;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return false;
+  }
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
     return true;
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
+    const code =
+      typeof error === 'object' && error !== null && 'code' in error
+        ? String((error as { code?: unknown }).code || '')
+        : '';
+    // permission-denied / not-found means Cloud Firestore responded over the network
+    if (code === 'permission-denied' || code === 'not-found') {
+      return true;
+    }
+    if (
+      code !== 'unavailable' &&
+      error instanceof Error &&
+      error.message.includes('the client is offline')
+    ) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return false;
+      }
       console.error('Please check your Firebase configuration.');
     }
     return false;

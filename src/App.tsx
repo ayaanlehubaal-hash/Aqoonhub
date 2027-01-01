@@ -535,9 +535,15 @@ function AqoonHubApp() {
 
   // Startup Firebase connectivity check + public & user-scoped hydration
   useEffect(() => {
-    void testConnection();
+    let cancelled = false;
+    let hydratedPublic = false;
 
-    void (async () => {
+    const hydratePublicCollections = async () => {
+      if (hydratedPublic || cancelled) return;
+      const isReachable = await testConnection();
+      if (!isReachable || cancelled) return;
+      hydratedPublic = true;
+
       const [
         remoteCourses,
         remoteReviews,
@@ -557,6 +563,7 @@ function AqoonHubApp() {
         fetchPublicCollection<CouponCode>('coupons'),
         fetchPublicCollection<LiveSession>('liveSessions'),
       ]);
+      if (cancelled) return;
       if (remoteCourses && remoteCourses.length > 0) {
         setCourses((prev) => {
           const map = new Map<string, Course>();
@@ -621,7 +628,13 @@ function AqoonHubApp() {
           return Array.from(map.values());
         });
       }
-    })();
+    };
+
+    void hydratePublicCollections();
+    const handleOnline = () => {
+      void hydratePublicCollections();
+    };
+    window.addEventListener('online', handleOnline);
 
     const unsubscribe = subscribeToAuth(async (fbUser) => {
       if (!fbUser || !auth.currentUser || auth.currentUser.uid !== fbUser.uid) return;
@@ -714,7 +727,11 @@ function AqoonHubApp() {
       }
     });
 
-    return () => unsubscribe();
+    return () => {
+      cancelled = true;
+      window.removeEventListener('online', handleOnline);
+      unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
